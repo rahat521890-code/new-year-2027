@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffedf4">
+<title>Happy New Year 2027, ARJU!</title>
+<style>
+  :root { --pink:#ff6f9f; --deep:#8d3158; --cream:#fff8fb; }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; min-height:100vh; overflow-x:hidden; color:#67314a;
+    font-family: Georgia, "Trebuchet MS", sans-serif;
+    background: radial-gradient(circle at 15% 15%, #fff 0 2px, transparent 3px),
+                linear-gradient(145deg,#ffe6ef,#fff7fb 48%,#ffdce9);
+    background-size:38px 38px, auto;
+  }
+  .page { width:min(720px,92vw); margin:0 auto; padding:38px 0 54px; text-align:center; position:relative; z-index:1; }
+  .eyebrow { letter-spacing:4px; text-transform:uppercase; font:700 11px Arial,sans-serif; color:#c45b82; }
+  h1 { margin:12px 0 8px; font-size:clamp(38px,9vw,70px); line-height:1.02; color:#b83f70; text-shadow:0 3px 0 #fff; }
+  .subtitle { font-size:clamp(15px,3.5vw,19px); line-height:1.6; margin:0 auto 22px; max-width:520px; }
+  .names { display:inline-block; padding:10px 19px; border:1px solid #ffc2d6; border-radius:30px; background:#ffffffb8; font:700 13px Arial,sans-serif; letter-spacing:2px; }
+  .panel { margin:24px auto 0; padding:25px 20px; border:1px solid #ffd0df; border-radius:25px; background:#ffffffc9; box-shadow:0 15px 40px #c75b8520; }
+  .gift-wrap { margin:20px auto 6px; width:150px; height:140px; display:grid; place-items:center; }
+  .gift { font-size:100px; line-height:1; filter:drop-shadow(0 8px 8px #b83f7030); animation:bob 2s ease-in-out infinite; }
+  @keyframes bob { 50% { transform:translateY(-9px) rotate(3deg); } }
+  button { border:0; border-radius:30px; padding:13px 22px; margin:7px 4px; background:linear-gradient(135deg,#ff7ca8,#e94f87); color:white; font-size:15px; font-weight:700; cursor:pointer; box-shadow:0 7px 18px #e94f8740; }
+  button:active { transform:scale(.97); }
+  .secondary { background:#fff; color:#b83f70; border:1px solid #ffc2d6; box-shadow:none; }
+  .hidden { display:none; }
+  .letter { text-align:left; line-height:1.8; margin:18px auto 0; max-width:530px; padding:20px; background:#fff8fb; border:1px dashed #f3a8c2; border-radius:18px; white-space:pre-line; }
+  .letter h2 { text-align:center; color:#b83f70; margin:0 0 10px; }
+  .heart { color:#ed5a91; font-size:23px; }
+  .footer { margin-top:28px; font:12px Arial,sans-serif; color:#a65a78; }
+  .float { position:fixed; top:-30px; z-index:0; pointer-events:none; animation:fall linear forwards; }
+  @keyframes fall { to { transform:translateY(110vh) rotate(360deg); opacity:.2; } }
+  .spark { position:fixed; width:5px; height:5px; border-radius:50%; background:#ff80a9; pointer-events:none; animation:pop 900ms ease-out forwards; z-index:3; }
+  @keyframes pop { to { transform:translate(var(--x),var(--y)) scale(0); opacity:0; } }
+  @media (max-width:480px) { .page{padding-top:28px}.panel{padding:20px 14px}.letter{padding:16px} }
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="eyebrow">A little surprise made with care</div>
+  <h1>Happy New<br>Year 2027!</h1>
+  <p class="subtitle">A fresh year, a fresh page, and a little surprise just for you. ✨</p>
+  <div class="names">RAHAT <span class="heart">♡</span> ARJU</div>
+
+  <section class="panel">
+    <div class="eyebrow">Your surprise is waiting</div>
+    <div class="gift-wrap"><div class="gift" id="gift">🎁</div></div>
+    <p id="hint">Tap the gift to open your New Year surprise!</p>
+    <button id="openGift">Open my gift 💝</button>
+    <div id="giftMessage" class="hidden">
+      <p class="heart">✦ ✧ ✦</p>
+      <h2 style="color:#b83f70">A bright new year, ARJU!</h2>
+      <p>May 2027 bring you happiness, peaceful days, lovely surprises and countless reasons to smile.</p>
+      <button id="showLetter">Read your little letter 💌</button>
+    </div>
+  </section>
+
+  <section class="panel hidden" id="letterPanel">
+    <div class="letter">
+      <h2>Dear ARJU, 💗</h2>
+      Happy New Year 2027!
+
+      নতুন বছরের প্রতিটি দিন তোমার জন্য আনন্দ, শান্তি আর সুন্দর মুহূর্তে ভরে উঠুক। তোমার সব ভালো স্বপ্ন পূরণ হোক, আর মুখের হাসিটা সবসময় অটুট থাকুক।
+
+      নতুন বছরে আমাদের মাঝে বোঝাপড়া, সম্মান আর সুন্দর স্মৃতি আরও বাড়ুক। আজকের দিনটা তোমার জন্য অনেক স্পেশাল হোক।
+
+      With warm wishes,
+      RAHAT <span class="heart">♡</span>
+    </div>
+    <button id="fireworks">Celebrate 2027 🎆</button>
+    <button class="secondary" id="again">See the surprise again</button>
+  </section>
+  <p class="footer">Made with care by RAHAT • Happy New Year 2027</p>
+</main>
+<script>
+const gift = document.getElementById('gift');
+const openGift = document.getElementById('openGift');
+const giftMessage = document.getElementById('giftMessage');
+const letterPanel = document.getElementById('letterPanel');
+const hint = document.getElementById('hint');
+
+function confetti(amount=34) {
+  const icons = ['💗','✨','🌸','💕','🎉'];
+  for (let i=0;i<amount;i++) {
+    const el=document.createElement('span');
+    el.className='float';
+    el.textContent=icons[Math.floor(Math.random()*icons.length)];
+    el.style.left=Math.random()*100+'vw';
+    el.style.fontSize=(14+Math.random()*18)+'px';
+    el.style.animationDuration=(3+Math.random()*4)+'s';
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),7500);
+  }
+}
+function burst() {
+  for(let i=0;i<28;i++){
+    const s=document.createElement('i'); s.className='spark';
+    s.style.left=(12+Math.random()*76)+'vw'; s.style.top=(12+Math.random()*55)+'vh';
+    s.style.setProperty('--x',(Math.random()*180-90)+'px');
+    s.style.setProperty('--y',(Math.random()*180-90)+'px');
+    document.body.appendChild(s); setTimeout(()=>s.remove(),950);
+  }
+  confetti(20);
+}
+openGift.addEventListener('click',()=>{
+  gift.textContent='💝'; gift.style.animation='none';
+  hint.textContent='Surprise! A little wish for your new year 💕';
+  giftMessage.classList.remove('hidden'); openGift.classList.add('hidden');
+  confetti(45); burst();
+});
+document.getElementById('showLetter').addEventListener('click',()=>{
+  letterPanel.classList.remove('hidden'); letterPanel.scrollIntoView({behavior:'smooth',block:'start'});
+  confetti(18);
+});
+document.getElementById('fireworks').addEventListener('click',burst);
+document.getElementById('again').addEventListener('click',()=>{
+  letterPanel.classList.add('hidden'); giftMessage.classList.add('hidden');
+  openGift.classList.remove('hidden'); gift.textContent='🎁'; gift.style.animation='';
+  hint.textContent='Tap the gift to open your New Year surprise!';
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+setInterval(()=>{ if(Math.random()>.45) { const e=document.createElement('span'); e.className='float'; e.textContent='♡'; e.style.left=Math.random()*100+'vw'; e.style.color='#ee80a5'; e.style.animationDuration='7s'; document.body.appendChild(e); setTimeout(()=>e.remove(),7100); } },1300);
+</script>
+</body>
+</html>
